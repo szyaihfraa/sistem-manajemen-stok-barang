@@ -23,7 +23,7 @@ try {
         $counts[$tbl] = (int) $stmt->fetchColumn();
     }
 } catch (PDOException $e) {
-    // Biarkan nilai default 0 jika ada tabel yang belum tersedia
+    
 }
 
 $kelompokModul = [
@@ -189,7 +189,6 @@ $kelompokModul = [
         .info-list li { margin-bottom: 8px; font-size: 0.95rem; }
         .info-list li:last-child { margin-bottom: 0; }
 
-        /* Setiap kategori menjadi satu kolom; kartu di dalamnya menurun ke bawah */
         .columns-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -289,7 +288,6 @@ $kelompokModul = [
         <p>Pusat informasi aturan toko, panduan penggunaan sistem, dan galeri modul skema <strong>penjualan</strong></p>
     </div>
 
-    <!-- 1. PERATURAN TOKO -->
     <section class="card">
         <h2>1. Peraturan Toko</h2>
         <p class="section-sub">Ketentuan operasional dasar yang berlaku bagi seluruh pegawai dan pengelola toko.</p>
@@ -301,7 +299,6 @@ $kelompokModul = [
         </ul>
     </section>
 
-    <!-- 2. ATURAN PAKAI SISTEM -->
     <section class="card">
         <h2>2. Aturan Pakai Sistem</h2>
         <p class="section-sub">Panduan urutan dan tata cara penginputan data agar catatan di database tetap konsisten.</p>
@@ -313,7 +310,6 @@ $kelompokModul = [
         </ul>
     </section>
 
-    <!-- 3. GALERI NAVIGASI PER KATEGORI (KOLOM MENURUN) -->
     <section class="card">
         <h2>3. Navigasi Modul per Kategori</h2>
         <p class="section-sub">Setiap kategori tampil dalam satu kolom dengan daftar modul menurun ke bawah.</p>
