@@ -1,8 +1,8 @@
 # Sistem Manajemen Stok Barang UMKM
 
-Aplikasi web CRUD (PHP + PostgreSQL) untuk mengelola stok barang, alur keluar-masuk dan penyesuaian stok, serta data operasional terkait pada skema `penjualan`[cite: 1, 9, 12].
+Aplikasi web CRUD (PHP + PostgreSQL) untuk mengelola stok barang, alur keluar-masuk dan penyesuaian stok, serta data operasional terkait pada skema `penjualan`.
 
-Proyek Basis Data — Kelompok 8[cite: 1, 11].
+Proyek Basis Data — Kelompok 8.
 
 Nama Anggota Kelompok:
 1. Caldero Loritz (M0403251013)
@@ -20,22 +20,22 @@ Pemasok -> Penerimaan Stok -> Barang Gudang / Barang Toko -> Penyesuaian Stok
 ## Struktur folder dan isinya
 
 - **`config/`**
-  - `db.php` — Pengaturan dan koneksi database PostgreSQL[cite: 9, 12]
+  - `db.php` — Pengaturan dan koneksi database PostgreSQL.
 - **`dashboard utama/`**
-  - `index.php` — Halaman utama / dashboard aplikasi[cite: 9]
+  - `index.php` — Halaman utama / dashboard aplikasi.
 - **`database/`**
-  - `skema.sql` — Pembuatan skema `penjualan`, tabel, relasi (*foreign key*), dan validasi (*check constraint*)[cite: 9, 12]
-  - `dummy_data.sql` — Data awal / data contoh untuk pengujian[cite: 9, 12]
+  - `skema.sql` — Pembuatan skema `penjualan`, tabel, relasi (*foreign key*), dan validasi (*check constraint*).
+  - `dummy_data.sql` — Data awal / data contoh untuk pengujian.
 - **`tabel/`**
-  - `barang.php` — Pengelolaan data barang utama[cite: 6, 9, 12]
-  - `barang_gudang.php` — Pengelolaan stok di gudang[cite: 6, 9, 12]
-  - `barang_toko.php` — Pengelolaan stok di toko[cite: 6, 9, 12]
-  - `detail_penerimaan.php` — Rincian penerimaan barang[cite: 6, 9, 12]
-  - `detail_penyesuaian_stok.php` — Rincian penyesuaian stok[cite: 6, 9, 12]
-  - *(Sesuaikan atau tambahkan file lain yang ada di dalam folder `tabel/`)*[cite: 1, 6, 9]
+  - `barang.php` — Pengelolaan data barang utama.
+  - `barang_gudang.php` — Pengelolaan stok di gudang.
+  - `barang_toko.php` — Pengelolaan stok di toko.
+  - `detail_penerimaan.php` — Rincian penerimaan barang.
+  - `detail_penyesuaian_stok.php` — Rincian penyesuaian stok.
+  - *(Sesuaikan atau tambahkan file lain yang ada di dalam folder `tabel/`).
 
 ## Cara menjalankan
 
-1. Buka **DBeaver** (atau klien PostgreSQL), lalu jalankan `database/skema.sql` terlebih dahulu, disusul `database/dummy_data.sql`[cite: 9, 12].
-2. Sesuaikan konfigurasi koneksi database pada `config/db.php`[cite: 9, 12].
-3. Pastikan proyek berada di dalam folder `htdocs` pada **XAMPP**, aktifkan **Apache**, lalu buka di browser melalui `http://localhost/<nama-folder>/`[cite: 1, 9, 12].
+1. Buka **DBeaver** (atau klien PostgreSQL), lalu jalankan `database/skema.sql` terlebih dahulu, disusul `database/dummy_data.sql`.
+2. Sesuaikan konfigurasi koneksi database pada `config/db.php`.
+3. Pastikan proyek berada di dalam folder `htdocs` pada **XAMPP**, aktifkan **Apache**, lalu buka di browser melalui `http://localhost/<nama-folder>/`.
