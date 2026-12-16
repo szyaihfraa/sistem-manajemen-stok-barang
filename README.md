@@ -1,4 +1,4 @@
-# Sistem Manajemen Stok Barang UMKM
+# Sistem Manajemen Stok Barang Warung UMKM
 
 Aplikasi web CRUD (PHP + PostgreSQL) untuk mengelola stok barang, alur keluar-masuk dan penyesuaian stok, serta data operasional terkait pada skema `penjualan`.
 
