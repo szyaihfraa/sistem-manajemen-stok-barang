@@ -50,13 +50,13 @@ Pemasok -> Penerimaan Stok -> Barang Gudang / Barang Toko -> Penyesuaian Stok
 > **Catatan penting:** Tetapkan terlebih dahulu nama folder proyek yang akan digunakan di dalam direktori `htdocs` (misalnya `penjualan` atau nama lain yang disepakati) sebelum menjalankan aplikasi, agar URL `localhost` dan alur akses halamannya konsisten saat dijalankan maupun diuji.
 
 ### 1. Siapkan & Isi Database di DBeaver
-1. Pastikan layanan **PostgreSQL** sudah aktif, lalu buka **DBeaver** dan hubungkan ke koneksi PostgreSQL lokalmu.
+1. Pastikan layanan **PostgreSQL** sudah aktif, lalu buka **DBeaver** dan hubungkan ke koneksi PostgreSQL.
 2. Buka dan jalankan file `database/skema.sql` terlebih dahulu untuk membuat skema `penjualan`, seluruh tabel, relasi (*foreign key*), dan aturan validasi (*check constraint*).
 3. Setelah seluruh objek database terbuat tanpa *error*, buka dan jalankan file `database/dummy_data.sql` untuk mengisi data awal/contoh ke dalam tabel.
 
 ### 2. Sesuaikan Konfigurasi Koneksi di VS Code
 1. Buka folder proyek di **Visual Studio Code**.
-2. Buka file `config/db.php`, lalu sesuaikan parameter koneksi PostgreSQL (seperti *host*, *port*, nama database, *username*, dan *password* pribadi PostgreSQL milikmu).
+2. Buka file `config/db.php`, lalu sesuaikan parameter koneksi PostgreSQL (seperti *host*, *port*, nama database, *username*, dan *password* pribadi PostgreSQL).
 3. Simpan perubahan (`Ctrl + S`) dan pastikan tidak ada kredensial sensitif/rahasia yang ikut ter-*commit* ke repositori publik.
 
 ### 3. Tetapkan Folder Proyek & Aktifkan Apache di XAMPP
