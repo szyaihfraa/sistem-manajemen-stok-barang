@@ -1,74 +1,65 @@
-# Sistem Manajemen Stok Barang Warung UMKM
+# Sistem Manajemen Stok Barang Warung UMKM (`stok_penjualan`)
 
-Aplikasi web CRUD (PHP + PostgreSQL) untuk mengelola stok barang, alur keluar-masuk dan penyesuaian stok, serta data operasional terkait pada skema `penjualan`.
+Aplikasi web inventori modular (PHP PDO + PostgreSQL) dengan kontrol akses berbasis peran (*Owner* / *Staff*), transaksi atomik, pemetaan error terpusat (`helpers.php`), serta pengelolaan stok dan rekonsiliasi pada skema `stok_penjualan`.
 
 Proyek Basis Data — Kelompok 8.
 
-Nama Anggota Kelompok:
+**Anggota Kelompok:**
 1. Caldero Loritz (M0403251013)
 2. Syifa Az Zahra (M0403251061)
 3. Nina Salamah (M0403251146)
 
-## Proses bisnis utama
+## Fitur Utama
+- **RBAC (Role-Based Access Control):** Pemisahan hak akses antara *Owner* dan *Staff*.
+- **Integritas Data & Stok:** *Foreign key* (`ON DELETE RESTRICT`), `CHECK` constraint, dan logika validasi/trigger untuk mencegah stok negatif.
+- **Transaksi Atomik & Error Mapping:** Eksekusi mutasi stok yang konsisten dengan pemetaan pesan error terpusat di `helpers.php`.
+- **Pelacakan & Rekonsiliasi:** Pencatatan penerimaan, perpindahan/penyesuaian stok, serta laporan rekonsiliasi.
 
-Alur pengelolaan stok & transaksi pada sistem:
+## Proses Bisnis Utama
 
 ```text
-Pemasok -> Penerimaan Stok -> Barang Gudang / Barang Toko -> Penyesuaian Stok
+Pemasok -> Penerimaan Stok -> Penyimpanan / Perpindahan Stok -> Penyesuaian & Rekonsiliasi
 ```
 
-## Struktur folder dan isinya
+## Struktur Folder dan Isinya
 
-- **`config/`**
-  - `db.php` — Pengaturan dan koneksi database PostgreSQL.
-- **`dashboard utama/`**
-  - `index.php` — Halaman utama / dashboard aplikasi.
-- **`database/`**
-  - `skema.sql` — Pembuatan skema `penjualan`, tabel, relasi (*foreign key*), dan validasi (*check constraint*).
-  - `dummy_data.sql` — Data awal / data contoh untuk pengujian.
-- **`tabel/`**
-  - `barang.php` — Pengelolaan data barang utama.
-  - `barang_gudang.php` — Pengelolaan stok di gudang.
-  - `barang_toko.php` — Pengelolaan stok di toko.
-  - `detail_penerimaan.php` — Rincian penerimaan barang.
-  - `detail_penyesuaian_stok.php` — Rincian penyesuaian stok.
-  - `dokumen_penyesuaian` — Pengelolaan dokumen penyesuaian stok.
-  - `pegawai` — Pengelolaan data pegawai
-  - `pemasok` — Pengelolaan data pemasok
-  - `pemasok_barang` — Pengelolaan relasi/data barang per pemasok
-  - `penerimaan_stok` — Pengelolaan data penerimaan stok
+- **`database/`** — Skrip DDL/DML, definisi skema `stok_penjualan`, constraint, trigger, dan data uji.
+- **`laporan/`** — Halaman rekap dan rekonsiliasi stok (misalnya `rekonsiliasi.php`).
+- **`master/`** — Pengelolaan data master & akun (`barang.php`, `pegawai.php`, `pemasok.php`, `akun_staf.php`).
+- **`transaksi/`** — Alur mutasi dan perpindahan stok (misalnya `perpindahan.php`).
+- **`db.php`** — Koneksi PDO ke PostgreSQL dan pengaturan `search_path` ke `stok_penjualan, public`.
+- **`helpers.php`** — Fungsi bantu, validasi, dan pemetaan error database.
+- **`index.php`** — Halaman utama / dashboard aplikasi.
+- **`login.php`** — Autentikasi pengguna dan inisiasi sesi.
+- **`logout.php`** — Penghapusan sesi / keluar dari aplikasi.
 
 ## Tools yang Dibutuhkan
-- **XAMPP** — Menyediakan web server **Apache** untuk menjalankan file PHP secara lokal.
-- **PostgreSQL** — Sistem manajemen basis data relasional tempat menyimpan skema, tabel, dan data aplikasi.
-- **DBeaver** — Klien database untuk menghubungkan ke PostgreSQL serta mengeksekusi skrip SQL (`skema.sql` dan `dummy_data.sql`).
-- **Visual Studio Code (VS Code)** — Editor kode untuk membuka, memeriksa, dan menyesuaikan konfigurasi koneksi database pada file `config/db.php`.
-- **Web Browser** — Untuk membuka dan menguji halaman aplikasi melalui `localhost`.
+- **XAMPP** — Menyediakan web server **Apache** untuk menjalankan PHP secara lokal.
+- **PostgreSQL** — DBMS relasional dengan ekstensi PDO (`pdo_pgsql`) aktif di PHP.
+- **DBeaver** — Klien database untuk membuat skema serta menjalankan skrip SQL di folder `database/`.
+- **Visual Studio Code (VS Code)** — Editor untuk memeriksa kode dan menyesuaikan konfigurasi koneksi.
+- **Web Browser** — Untuk mengakses aplikasi melalui `localhost`.
 
 ## Cara Menjalankan Proyek
 
-> **Catatan penting:** Tetapkan terlebih dahulu nama folder proyek yang akan digunakan di dalam direktori `htdocs` (misalnya `penjualan` atau nama lain yang disepakati) sebelum menjalankan aplikasi, agar URL `localhost` dan alur akses halamannya konsisten saat dijalankan maupun diuji.
-
 ### 1. Siapkan & Isi Database di DBeaver
-1. Pastikan layanan **PostgreSQL** sudah aktif, lalu buka **DBeaver** dan hubungkan ke koneksi PostgreSQL.
-2. Buka dan jalankan file `database/skema.sql` terlebih dahulu untuk membuat skema `penjualan`, seluruh tabel, relasi (*foreign key*), dan aturan validasi (*check constraint*).
-3. Setelah seluruh objek database terbuat tanpa *error*, buka dan jalankan file `database/dummy_data.sql` untuk mengisi data awal/contoh ke dalam tabel.
+1. Pastikan layanan **PostgreSQL** aktif, lalu hubungkan **DBeaver** ke database tujuan.
+2. Jalankan skrip struktur/skema di folder `database/` terlebih dahulu untuk membuat skema `stok_penjualan`, tabel, constraint, dan fungsi/trigger.
+3. Jalankan skrip data awal/uji (jika diperlukan) setelah seluruh objek terbentuk tanpa error.
 
-### 2. Sesuaikan Konfigurasi Koneksi di VS Code
-1. Buka folder proyek di **Visual Studio Code**.
-2. Buka file `config/db.php`, lalu sesuaikan parameter koneksi PostgreSQL (seperti *host*, *port*, nama database, *username*, dan *password* pribadi PostgreSQL).
-3. Simpan perubahan (`Ctrl + S`) dan pastikan tidak ada kredensial sensitif/rahasia yang ikut ter-*commit* ke repositori publik.
+### 2. Sesuaikan Konfigurasi Koneksi
+1. Buka `db.php` di **VS Code** dan sesuaikan `host`, `port`, `dbname`, `user`, dan `password` PostgreSQL.
+2. Simpan perubahan (`Ctrl + S`).
+3. **Catatan keamanan:** Jangan menyimpan kredensial asli/rahasia di repositori publik; gunakan variabel *environment* atau file konfigurasi lokal yang diabaikan Git.
 
-### 3. Tetapkan Folder Proyek & Aktifkan Apache di XAMPP
-1. Tentukan nama folder proyek yang dipakai, lalu tempatkan folder tersebut di dalam direktori `htdocs` pada **XAMPP** (contoh: `C:\xampp\htdocs\<nama-folder>`).
-2. Buka **XAMPP Control Panel**, lalu klik **Start** pada modul **Apache** hingga statusnya aktif/berjalan.
+### 3. Tempatkan Proyek di `htdocs` & Jalankan Apache
+1. Salin/letakkan folder proyek ke `C:\xampp\htdocs\stok_penjualan` (atau nama folder lain yang konsisten dengan URL).
+2. Buka **XAMPP Control Panel** dan klik **Start** pada **Apache**.
 
-### 4. Akses Halaman Aplikasi di Browser
-1. Buka browser dan akses halaman utama aplikasi menggunakan `<nama-folder>` yang sudah ditetapkan:
-   `http://localhost/<nama-folder>/dashboard%20utama/index.php`
-2. Untuk membuka modul/entitas tertentu secara langsung, akses file di dalam folder `tabel/`, misalnya:
-   - `http://localhost/<nama-folder>/tabel/barang.php`
-   - `http://localhost/<nama-folder>/tabel/barang_gudang.php`
-   - `http://localhost/<nama-folder>/tabel/barang_toko.php`
-   - `http://localhost/<nama-folder>/tabel/penerimaan_stok.php`
-   - `http://localhost/<nama-folder>/tabel/dokumen_penyesuaian.php`
+### 4. Akses Aplikasi di Browser
+- Halaman utama: `http://localhost/stok_penjualan/index.php`
+- Login: `http://localhost/stok_penjualan/login.php`
+- Master barang: `http://localhost/stok_penjualan/master/barang.php`
+- Manajemen akun staf: `http://localhost/stok_penjualan/master/akun_staf.php`
+- Perpindahan stok: `http://localhost/stok_penjualan/transaksi/perpindahan.php`
+- Rekonsiliasi: `http://localhost/stok_penjualan/laporan/rekonsiliasi.php`
